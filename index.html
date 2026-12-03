@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ============ CLIENT SETUP CHECKLIST (delete this comment before delivery) ============
+  1. Search for every [BRACKET] and replace it with the client's details.
+  2. Change the WhatsApp number in the SETTINGS block at the bottom (one place only).
+  3. Change the 3 colours in :root below to match the client's brand.
+  4. Put photos in an /images folder: hero.jpg, 1.jpg to 6.jpg, about.jpg (missing images just show a colour block).
+  5. Google Maps: open the business on Google Maps > Share > Embed a map > copy the iframe src into the map section.
+  6. Update the <title>, meta description and the JSON-LD block for local search (SEO).
+  7. Delete any section you don't need (gallery, about, etc.).
+-->
+<title>[Business Name] | [Service] in [Town]</title>
+<meta name="description" content="[Business Name] offers [services] in [Town]. See our prices, hours and location, then message us on WhatsApp to book.">
+<meta name="theme-color" content="#0f5c54">
+<meta property="og:title" content="[Business Name] | [Service] in [Town]">
+<meta property="og:description" content="[One sentence about the business]">
+<meta property="og:image" content="images/hero.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"[Business Name]","telephone":"+254700000000","address":{"@type":"PostalAddress","streetAddress":"[Street / building]","addressLocality":"[Town]","addressCountry":"KE"},"openingHours":"Mo-Sa 08:00-19:00"}
+</script>
+<style>
+:root{
+  /* CHANGE THESE 3 PER CLIENT */
+  --brand:#0f5c54;      /* main colour: buttons, headings */
+  --accent:#f2b134;     /* highlight: small details */
+  --soft:#e4efec;       /* light tint of brand: section backgrounds */
+  --ink:#14201c; --muted:#4d5d58; --bg:#f7f9f8; --line:#d5e0dc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:56ch}
+section{padding:64px 0}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:8px;border:0;font-size:1rem;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(247,249,248,.96);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--brand)}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--brand)}
+@media(max-width:640px){nav{display:none}}
+
+/* hero */
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:16px}
+.hero .lead{font-size:1.1rem;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.open{display:inline-block;background:var(--soft);padding:6px 12px;border-radius:6px;font-size:.92rem;color:var(--brand);font-weight:600}
+.photo{background:linear-gradient(135deg,var(--brand),var(--accent));background-size:cover;background-position:center;border-radius:14px}
+.hero .photo{aspect-ratio:4/5;background-image:url(images/hero.jpg)}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero .photo{aspect-ratio:16/10;order:-1}}
+
+/* price list */
+.prices{background:var(--soft)}
+.plist{list-style:none;margin-top:26px;max-width:720px}
+.plist li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.plist b{display:block;font-size:1.05rem}
+.plist span{color:var(--muted);font-size:.93rem}
+.plist em{font-style:normal;font-weight:700;color:var(--brand);white-space:nowrap}
+.note{margin-top:16px;color:var(--muted);font-size:.92rem}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.gal .photo{aspect-ratio:1;border-radius:8px}
+.gal .photo:nth-child(2n){background:linear-gradient(135deg,var(--accent),var(--brand))}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+
+/* about + hours */
+.about{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.about .photo{aspect-ratio:4/3;background-image:url(images/about.jpg);margin-top:20px}
+.hours{list-style:none;margin-top:14px}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:28px}}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;margin-top:26px}
+blockquote{border-left:4px solid var(--accent);padding-left:16px}
+blockquote p{font-family:var(--serif);font-size:1.1rem;margin-bottom:8px}
+blockquote cite{font-style:normal;color:var(--muted);font-size:.92rem}
+
+/* contact */
+.contact{background:var(--brand);color:#fff}
+.contact h2,.contact .lead{color:#fff}
+.contact .lead{opacity:.9}
+.map{width:100%;height:100%;min-height:280px;border:0;border-radius:12px;background:var(--soft)}
+form{display:grid;gap:12px;margin-top:20px}
+label{font-size:.9rem;font-weight:600}
+input,textarea{width:100%;padding:12px;border-radius:8px;border:0;font:inherit;color:var(--ink)}
+.contact .btn{background:var(--accent);color:var(--ink)}
+.addr{margin-top:16px;opacity:.95}
+@media(max-width:760px){.contact .two{grid-template-columns:1fr}}
+
+footer{padding:24px 0;font-size:.9rem;color:var(--muted)}
+.fwrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* floating WhatsApp button */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#073b1d;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">[Business Name]</a>
+    <nav>
+      <a href="#prices">Prices</a>
+      <a href="#work">Our work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>[Main promise, e.g. Hair and beauty you will love, in Machakos]</h1>
+      <p class="lead">[One or two sentences: what you do, who it is for, and what makes you different.]</p>
+      <div class="cta">
+        <a class="btn" data-wa data-msg="Hi [Business Name], I would like to book.">Book on WhatsApp</a>
+        <a class="btn alt" href="#prices">See prices</a>
+      </div>
+      <span class="open">Open [Mon to Sat, 8am to 7pm]</span>
+    </div>
+    <div class="photo" role="img" aria-label="[Describe the hero photo]"></div>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <h2>Services and prices</h2>
+    <p class="lead">[Short line, e.g. Clear prices, no surprises.]</p>
+    <ul class="plist">
+      <li><div><b>[Service 1]</b><span>[Short description, about 40 minutes]</span></div><em>KES [1,000]</em></li>
+      <li><div><b>[Service 2]</b><span>[Short description]</span></div><em>KES [1,500]</em></li>
+      <li><div><b>[Service 3]</b><span>[Short description]</span></div><em>KES [2,000]</em></li>
+      <li><div><b>[Service 4]</b><span>[Short description]</span></div><em>KES [3,500]</em></li>
+      <li><div><b>[Service 5]</b><span>[Short description]</span></div><em>From KES [500]</em></li>
+    </ul>
+    <p class="note">[Optional note, e.g. Pay by M-Pesa, Till [number]. Prices may vary slightly by request.]</p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Our work</h2>
+    <p class="lead">[A line about your work or your customers.]</p>
+    <div class="gal">
+      <div class="photo" style="background-image:url(images/1.jpg)" role="img" aria-label="[Photo 1]"></div>
+      <div class="photo" style="background-image:url(images/2.jpg)" role="img" aria-label="[Photo 2]"></div>
+      <div class="photo" style="background-image:url(images/3.jpg)" role="img" aria-label="[Photo 3]"></div>
+      <div class="photo" style="background-image:url(images/4.jpg)" role="img" aria-label="[Photo 4]"></div>
+      <div class="photo" style="background-image:url(images/5.jpg)" role="img" aria-label="[Photo 5]"></div>
+      <div class="photo" style="background-image:url(images/6.jpg)" role="img" aria-label="[Photo 6]"></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About [Business Name]</h2>
+      <p class="lead">[Two or three sentences: who runs it, how long you have been open, and what customers can expect.]</p>
+      <div class="photo" role="img" aria-label="[About photo]"></div>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <ul class="hours">
+        <li><span>Monday to Friday</span><b>[8:00am to 7:00pm]</b></li>
+        <li><span>Saturday</span><b>[8:00am to 6:00pm]</b></li>
+        <li><span>Sunday</span><b>[Closed]</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <div class="rev">
+      <blockquote><p>[Real customer review. Ask the client for 2 or 3.]</p><cite>[Customer name]</cite></blockquote>
+      <blockquote><p>[Real customer review.]</p><cite>[Customer name]</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Book or ask a question</h2>
+      <p class="lead">Fill this in and it opens WhatsApp with your message ready to send.</p>
+      <form id="f">
+        <div><label for="n">Your name</label><input id="n" required></div>
+        <div><label for="m">What do you need?</label><textarea id="m" rows="3" required></textarea></div>
+        <button class="btn" type="submit">Send on WhatsApp</button>
+      </form>
+      <p class="addr"><b>[Business Name]</b><br>[Street / building], [Town]<br>Phone: <a data-tel>[0700 000 000]</a></p>
+    </div>
+    <!-- Replace the src with the Google Maps embed link from the client's listing -->
+    <iframe class="map" title="Map to [Business Name]" loading="lazy" src="" allowfullscreen></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap fwrap">
+    <span>&copy; <span id="y"></span> [Business Name]. All rights reserved.</span>
+    <span>Website by [Your Name / Nexus Astra]</span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa data-msg="Hi [Business Name], I have a question.">WhatsApp us</a>
+
+<script>
+/* ===== SETTINGS: edit only this block ===== */
+const WA = "254700000000";   // client's WhatsApp number, international format, no + or spaces
+const PHONE_TEXT = "0700 000 000";
+/* ========================================== */
+
+const link = (msg) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = link(a.dataset.msg || "Hello");
+  a.target = "_blank"; a.rel = "noopener";
+});
+document.querySelectorAll("[data-tel]").forEach(a => {
+  a.href = "tel:+" + WA; a.textContent = PHONE_TEXT;
+});
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("n").value.trim();
+  const msg = document.getElementById("m").value.trim();
+  window.open(link("Hi, I am " + name + ". " + msg), "_blank", "noopener");
+});
+document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
